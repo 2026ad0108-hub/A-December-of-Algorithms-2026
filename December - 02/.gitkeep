@@ -1,0 +1,37 @@
+
+#include <stdio.h>
+
+int main()
+{
+    int n, m, k;
+
+    scanf("%d %d %d", &n, &m, &k);
+
+    int a[n], b[m], c[n + m];
+
+    for(int i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+
+    for(int i = 0; i < m; i++)
+        scanf("%d", &b[i]);
+
+    int i = 0, j = 0, p = 0;
+
+    while(i < n && j < m)
+    {
+        if(a[i] <= b[j])
+            c[p++] = a[i++];
+        else
+            c[p++] = b[j++];
+    }
+
+    while(i < n)
+        c[p++] = a[i++];
+
+    while(j < m)
+        c[p++] = b[j++];
+
+    printf("%d", c[k - 1]);
+
+    return 0;
+}

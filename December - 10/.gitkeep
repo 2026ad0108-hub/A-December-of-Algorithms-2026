@@ -1,0 +1,45 @@
+
+#include <stdio.h>
+
+int main()
+{
+    int n, m, i, j;
+
+    scanf("%d %d", &n, &m);
+
+    int order[n], friends[m];
+
+    for(i = 0; i < n; i++)
+    {
+        scanf("%d", &order[i]);
+    }
+
+    for(i = 0; i < m; i++)
+    {
+        scanf("%d", &friends[i]);
+    }
+
+    printf("[");
+
+    int first = 1;
+
+    for(i = 0; i < n; i++)
+    {
+        for(j = 0; j < m; j++)
+        {
+            if(order[i] == friends[j])
+            {
+                if(first == 0)
+                    printf(", ");
+
+                printf("%d", order[i]);
+                first = 0;
+                break;
+            }
+        }
+    }
+
+    printf("]");
+
+    return 0;
+}

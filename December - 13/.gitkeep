@@ -1,7 +1,0 @@
-Cargo Balance Triples
-Problem Statement
-A cargo bay holds N crates, each with a signed weight offset (positive = heavier than standard, negative = lighter). A balanced triple is three crates whose offsets sum to exactly 0. Count the distinct balanced triples, where two triples are the same if they contain the same multiset of values. Crates with equal offsets are interchangeable.
-
-Input Format
-The first line contains N.
-The second line contains N integers, the crate offsets.

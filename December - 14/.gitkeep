@@ -1,0 +1,63 @@
+
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    int n;
+    scanf("%d", &n);
+
+    char words[n][101];
+    int visited[n];
+    int groups = 0, largest = 0;
+
+    for (int i = 0; i < n; i++) {
+        scanf("%s", words[i]);
+        visited[i] = 0;
+    }
+
+    for (int i = 0; i < n; i++) {
+        if (visited[i])
+            continue;
+
+        int count = 1;
+        visited[i] = 1;
+
+        for (int j = i + 1; j < n; j++) {
+            if (visited[j])
+                continue;
+
+            int freq1[26] = {0};
+            int freq2[26] = {0};
+
+            for (int k = 0; words[i][k] != '\0'; k++)
+                freq1[words[i][k] - 'a']++;
+
+            for (int k = 0; words[j][k] != '\0'; k++)
+                freq2[words[j][k] - 'a']++;
+
+            int flag = 1;
+
+            for (int k = 0; k < 26; k++) {
+                if (freq1[k] != freq2[k]) {
+                    flag = 0;
+                    break;
+                }
+            }
+
+            if (flag) {
+                count++;
+                visited[j] = 1;
+            }
+        }
+
+        groups++;
+
+        if (count > largest)
+            largest = count;
+    }
+
+    printf("%d\n", groups);
+    printf("%d\n", largest);
+
+    return 0;
+}

@@ -1,0 +1,60 @@
+
+#include <stdio.h>
+
+int m, n, a[100][100];
+int dx[] = {-1, 1, 0, 0};
+int dy[] = {0, 0, -1, 1};
+
+int dfs(int i, int j)
+{
+    int count = 1;
+    a[i][j] = 0;
+
+    for (int k = 0; k < 4; k++)
+    {
+        int x = i + dx[k];
+        int y = j + dy[k];
+
+        if (x >= 0 && x < m && y >= 0 && y < n && a[x][y] == 1)
+        {
+            count += dfs(x, y);
+        }
+    }
+
+    return count;
+}
+
+int main()
+{
+    scanf("%d %d", &m, &n);
+
+    for (int i = 0; i < m; i++)
+    {
+        for (int j = 0; j < n; j++)
+        {
+            scanf("%d", &a[i][j]);
+        }
+    }
+
+    int fields = 0, maxArea = 0;
+
+    for (int i = 0; i < m; i++)
+    {
+        for (int j = 0; j < n; j++)
+        {
+            if (a[i][j] == 1)
+            {
+                int area = dfs(i, j);
+                fields++;
+
+                if (area > maxArea)
+                    maxArea = area;
+            }
+        }
+    }
+
+    printf("%d\n", fields);
+    printf("%d\n", maxArea);
+
+    return 0;
+}

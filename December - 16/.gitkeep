@@ -1,0 +1,51 @@
+
+#include <stdio.h>
+#include <limits.h>
+
+int main()
+{
+    int N, T;
+    scanf("%d %d", &N, &T);
+
+    int a[N];
+
+    for(int i = 0; i < N; i++)
+    {
+        scanf("%d", &a[i]);
+    }
+
+    int dp[T + 1];
+    int ways[T + 1];
+
+    for(int i = 0; i <= T; i++)
+    {
+        dp[i] = INT_MAX;
+        ways[i] = 0;
+    }
+
+    dp[0] = 0;
+    ways[0] = 1;
+
+    for(int i = 0; i < N; i++)
+    {
+        for(int j = a[i]; j <= T; j++)
+        {
+            if(dp[j - a[i]] != INT_MAX)
+            {
+                if(dp[j - a[i]] + 1 < dp[j])
+                {
+                    dp[j] = dp[j - a[i]] + 1;
+                }
+            }
+
+            ways[j] += ways[j - a[i]];
+        }
+    }
+
+    if(dp[T] == INT_MAX)
+        printf("-1 0\n");
+    else
+        printf("%d %d\n", dp[T], ways[T]);
+
+    return 0;
+}

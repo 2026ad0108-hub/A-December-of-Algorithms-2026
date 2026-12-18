@@ -1,0 +1,72 @@
+
+#include <stdio.h>
+
+int main()
+{
+    int n, m;
+    scanf("%d %d", &n, &m);
+
+    int adj[100][100] = {0};
+    int indegree[100] = {0};
+    int visited[100] = {0};
+    int result[100];
+
+    for (int i = 0; i < m; i++)
+    {
+        int a, b;
+        scanf("%d %d", &a, &b);
+
+        if (adj[a][b] == 0)
+        {
+            adj[a][b] = 1;
+            indegree[b]++;
+        }
+    }
+
+    int count = 0;
+
+    while (count < n)
+    {
+        int min = -1;
+
+        // Find the smallest available module
+        for (int i = 0; i < n; i++)
+        {
+            if (indegree[i] == 0 && !visited[i])
+            {
+                min = i;
+                break;
+            }
+        }
+
+        // Cycle detected
+        if (min == -1)
+        {
+            printf("No valid order\n");
+            return 0;
+        }
+
+        visited[min] = 1;
+        result[count++] = min;
+
+        // Update indegrees
+        for (int j = 0; j < n; j++)
+        {
+            if (adj[min][j] == 1)
+            {
+                indegree[j]--;
+            }
+        }
+    }
+
+    // Print lexicographically smallest order
+    for (int i = 0; i < n; i++)
+    {
+        printf("%d", result[i]);
+
+        if (i < n - 1)
+            printf(" ");
+    }
+
+    return 0;
+}

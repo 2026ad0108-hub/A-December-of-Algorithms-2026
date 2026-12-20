@@ -1,0 +1,57 @@
+
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Interval {
+    int l, r;
+};
+
+int compare(const void *a, const void *b) {
+    struct Interval *x = (struct Interval *)a;
+    struct Interval *y = (struct Interval *)b;
+
+    return x->l - y->l;
+}
+
+int main() {
+    int n;
+    scanf("%d", &n);
+
+    struct Interval a[n];
+
+    for (int i = 0; i < n; i++) {
+        scanf("%d %d", &a[i].l, &a[i].r);
+    }
+
+    qsort(a, n, sizeof(a[0]), compare);
+
+    int count = 0;
+    long long total = 0;
+
+    if (n > 0) {
+        int start = a[0].l;
+        int end = a[0].r;
+
+        for (int i = 1; i < n; i++) {
+            if (a[i].l <= end) {
+                if (a[i].r > end) {
+                    end = a[i].r;
+                }
+            } else {
+                count++;
+                total += (long long)end - start + 1;
+
+                start = a[i].l;
+                end = a[i].r;
+            }
+        }
+
+        count++;
+        total += (long long)end - start + 1;
+    }
+
+    printf("%d\n", count);
+    printf("%lld\n", total);
+
+    return 0;
+}

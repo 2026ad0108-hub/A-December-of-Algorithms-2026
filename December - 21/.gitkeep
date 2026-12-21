@@ -1,0 +1,36 @@
+
+#include <stdio.h>
+
+int main()
+{
+    int n, k;
+    int a[1000];
+
+    scanf("%d %d", &n, &k);
+
+    for(int i = 0; i < n; i++)
+    {
+        scanf("%d", &a[i]);
+    }
+
+    int count = 0;
+
+    for(int i = 0; i < n; i++)
+    {
+        int sum = 0;
+
+        for(int j = i; j < n; j++)
+        {
+            sum += a[j];
+
+            if(sum == k)
+            {
+                count++;
+            }
+        }
+    }
+
+    printf("%d", count);
+
+    return 0;
+}

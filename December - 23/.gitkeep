@@ -1,0 +1,63 @@
+
+#include <stdio.h>
+
+int m, n, count = 0;
+int grid[20][20];
+int total = 0;
+
+int dr[] = {-1, 1, 0, 0};
+int dc[] = {0, 0, -1, 1};
+
+void dfs(int r, int c, int visited) {
+
+    if (grid[r][c] == 2) {
+        if (visited == total)
+            count++;
+        return;
+    }
+
+    int temp = grid[r][c];
+    grid[r][c] = -1;
+
+    for (int k = 0; k < 4; k++) {
+        int nr = r + dr[k];
+        int nc = c + dc[k];
+
+        if (nr >= 0 && nr < m && nc >= 0 && nc < n &&
+            (grid[nr][nc] == 0 || grid[nr][nc] == 2)) {
+
+            dfs(nr, nc, visited + 1);
+        }
+    }
+
+    grid[r][c] = temp;
+}
+
+int main() {
+    int sr = 0, sc = 0;
+
+    printf("Enter rows and columns: ");
+    scanf("%d %d", &m, &n);
+
+    printf("Enter the grid:\n");
+
+    for (int i = 0; i < m; i++) {
+        for (int j = 0; j < n; j++) {
+            scanf("%d", &grid[i][j]);
+
+            if (grid[i][j] != -1)
+                total++;
+
+            if (grid[i][j] == 1) {
+                sr = i;
+                sc = j;
+            }
+        }
+    }
+
+    dfs(sr, sc, 1);
+
+    printf("Number of unique paths = %d\n", count);
+
+    return 0;
+}

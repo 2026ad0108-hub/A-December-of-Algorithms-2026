@@ -1,0 +1,118 @@
+
+#include <stdio.h>
+#include <stdlib.h>
+
+#define MAX 100
+
+typedef struct {
+    int height, row, col;
+} Cell;
+
+Cell heap[10000];
+int size = 0;
+
+void swap(Cell *a, Cell *b) {
+    Cell t = *a;
+    *a = *b;
+    *b = t;
+}
+
+void push(Cell x) {
+    int i = ++size;
+    heap[i] = x;
+
+    while (i > 1 && heap[i].height < heap[i / 2].height) {
+        swap(&heap[i], &heap[i / 2]);
+        i /= 2;
+    }
+}
+
+Cell pop() {
+    Cell result = heap[1];
+    heap[1] = heap[size--];
+
+    int i = 1;
+    while (1) {
+        int smallest = i;
+        int l = 2 * i, r = 2 * i + 1;
+
+        if (l <= size && heap[l].height < heap[smallest].height)
+            smallest = l;
+
+        if (r <= size && heap[r].height < heap[smallest].height)
+            smallest = r;
+
+        if (smallest == i) break;
+
+        swap(&heap[i], &heap[smallest]);
+        i = smallest;
+    }
+
+    return result;
+}
+
+int main() {
+    int m, n;
+    int a[MAX][MAX], visited[MAX][MAX] = {0};
+
+    printf("Enter rows and columns: ");
+    scanf("%d %d", &m, &n);
+
+    printf("Enter the heights:\n");
+    for (int i = 0; i < m; i++) {
+        for (int j = 0; j < n; j++) {
+            scanf("%d", &a[i][j]);
+        }
+    }
+
+    if (m < 3 || n < 3) {
+        printf("Total trapped volume = 0");
+        return 0;
+    }
+
+    size = 0;
+
+    for (int i = 0; i < m; i++) {
+        for (int j = 0; j < n; j++) {
+            if (i == 0 || j == 0 || i == m-1 || j == n-1) {
+                Cell x = {a[i][j], i, j};
+                push(x);
+                visited[i][j] = 1;
+            }
+        }
+    }
+
+    int dr[] = {-1, 1, 0, 0};
+    int dc[] = {0, 0, -1, 1};
+
+    int water = 0;
+
+    while (size > 0) {
+        Cell cur = pop();
+
+        for (int k = 0; k < 4; k++) {
+            int nr = cur.row + dr[k];
+            int nc = cur.col + dc[k];
+
+            if (nr >= 0 && nr < m && nc >= 0 && nc < n &&
+                !visited[nr][nc]) {
+
+                visited[nr][nc] = 1;
+
+                if (a[nr][nc] < cur.height)
+                    water += cur.height - a[nr][nc];
+
+                Cell next = {
+                    a[nr][nc] > cur.height ? a[nr][nc] : cur.height,
+                    nr, nc
+                };
+
+                push(next);
+            }
+        }
+    }
+
+    printf("Total trapped volume = %d\n", water);
+
+    return 0;
+}

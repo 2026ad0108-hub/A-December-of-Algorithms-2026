@@ -1,0 +1,123 @@
+
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+
+#define MOD 1000000007
+
+char words[1005][25];
+int dist[1005][25];
+long long ways[1005][25];
+
+int main()
+{
+    char start[25], target[25];
+    int N, i, j, k, L;
+
+    scanf("%s %s", start, target);
+    scanf("%d", &N);
+
+    for(i = 0; i < N; i++)
+        scanf("%s", words[i]);
+
+    L = strlen(start);
+
+    int t = -1;
+
+    for(i = 0; i < N; i++)
+    {
+        if(strcmp(words[i], target) == 0)
+            t = i;
+    }
+
+    if(t == -1)
+    {
+        printf("-1 0\n");
+        return 0;
+    }
+
+    int total = N + 1;
+
+    strcpy(words[N], start);
+
+    for(i = 0; i < total; i++)
+        for(j = 0; j <= L; j++)
+        {
+            dist[i][j] = -1;
+            ways[i][j] = 0;
+        }
+
+    int q[30000], front = 0, rear = 0;
+
+    q[rear++] = N;
+    dist[N][L] = 0;
+    ways[N][L] = 1;
+
+    while(front < rear)
+    {
+        int u = q[front++];
+
+        for(i = 0; i < N; i++)
+        {
+            int pos = -1, count = 0;
+
+            for(j = 0; j < L; j++)
+            {
+                if(words[u][j] != words[i][j])
+                {
+                    pos = j;
+                    count++;
+                }
+            }
+
+            if(count != 1)
+                continue;
+
+            for(j = 0; j < L; j++)
+            {
+                if(j == pos)
+                    continue;
+
+                if(dist[u][j] == -1)
+                    continue;
+
+                int nd = dist[u][j] + 1;
+
+                if(dist[i][pos] == -1)
+                {
+                    dist[i][pos] = nd;
+                    ways[i][pos] = ways[u][j];
+                    q[rear++] = i * (L + 1) + pos;
+                }
+                else if(dist[i][pos] == nd)
+                {
+                    ways[i][pos] =
+                    (ways[i][pos] + ways[u][j]) % MOD;
+                }
+            }
+        }
+    }
+
+    int ans = -1;
+    long long count = 0;
+
+    for(i = 0; i < L; i++)
+    {
+        if(dist[t][i] != -1)
+        {
+            if(ans == -1 || dist[t][i] < ans)
+            {
+                ans = dist[t][i];
+                count = ways[t][i];
+            }
+            else if(dist[t][i] == ans)
+            {
+                count = (count + ways[t][i]) % MOD;
+            }
+        }
+    }
+
+    printf("%d %lld\n", ans, count);
+
+    return 0;
+}

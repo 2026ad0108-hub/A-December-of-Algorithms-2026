@@ -1,0 +1,58 @@
+
+#include <stdio.h>
+
+int main()
+{
+    int n, p, i, j;
+    long long h[1000], w[1000];
+    long long minHeight, totalWidth, area;
+    long long maxArea = 0;
+
+    scanf("%d %d", &n, &p);
+
+    for(i = 0; i < n; i++)
+    {
+        scanf("%lld", &h[i]);
+    }
+
+    for(i = 0; i < n; i++)
+    {
+        scanf("%lld", &w[i]);
+    }
+
+    for(i = 0; i <= p; i++)
+    {
+        minHeight = h[p];
+        totalWidth = 0;
+
+        for(j = p; j >= i; j--)
+        {
+            if(h[j] < minHeight)
+                minHeight = h[j];
+
+            totalWidth += w[j];
+        }
+
+        for(j = p + 1; j < n; j++)
+        {
+            if(h[j] < minHeight)
+                minHeight = h[j];
+
+            totalWidth += w[j];
+
+            area = minHeight * totalWidth;
+
+            if(area > maxArea)
+                maxArea = area;
+        }
+
+        area = minHeight * totalWidth;
+
+        if(area > maxArea)
+            maxArea = area;
+    }
+
+    printf("%lld", maxArea);
+
+    return 0;
+}

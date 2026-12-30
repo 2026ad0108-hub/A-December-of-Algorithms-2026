@@ -1,0 +1,85 @@
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <limits.h>
+
+struct Node {
+    int data;
+    struct Node *left, *right;
+};
+
+struct Node* createNode(int val) {
+    struct Node* newNode = 
+        (struct Node*)malloc(sizeof(struct Node));
+
+    newNode->data = val;
+    newNode->left = NULL;
+    newNode->right = NULL;
+
+    return newNode;
+}
+
+int max(int a, int b) {
+    return (a > b) ? a : b;
+}
+
+int maxSum;
+
+int findMaxPath(struct Node* root) {
+    if (root == NULL)
+        return 0;
+
+    int left = max(0, findMaxPath(root->left));
+    int right = max(0, findMaxPath(root->right));
+
+    int current = root->data + left + right;
+
+    maxSum = max(maxSum, current);
+
+    return root->data + max(left, right);
+}
+
+int main() {
+    int n, a[1000];
+
+    scanf("%d", &n);
+
+    for (int i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+
+    if (n == 0 || a[0] == -1) {
+        printf("0");
+        return 0;
+    }
+
+    struct Node* nodes[1000];
+    int front = 0, rear = 0;
+
+    nodes[rear++] = createNode(a[0]);
+
+    int i = 1;
+
+    while (front < rear && i < n) {
+        struct Node* curr = nodes[front++];
+
+        if (i < n && a[i] != -1) {
+            curr->left = createNode(a[i]);
+            nodes[rear++] = curr->left;
+        }
+        i++;
+
+        if (i < n && a[i] != -1) {
+            curr->right = createNode(a[i]);
+            nodes[rear++] = curr->right;
+        }
+        i++;
+    }
+
+    maxSum = INT_MIN;
+
+    findMaxPath(nodes[0]);
+
+    printf("%d", maxSum);
+
+    return 0;
+}

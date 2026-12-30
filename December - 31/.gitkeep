@@ -1,0 +1,50 @@
+
+#include <stdio.h>
+#include <stdlib.h>
+
+#define MOD 1000000007
+
+int dp[105][205];
+int locations[105];
+int n, finish;
+
+int countRoutes(int city, int fuel) {
+    if (dp[city][fuel] != -1)
+        return dp[city][fuel];
+
+    long long ans = (city == finish) ? 1 : 0;
+
+    for (int i = 0; i < n; i++) {
+        if (i != city) {
+            int cost = abs(locations[city] - locations[i]);
+
+            if (fuel >= cost) {
+                ans = (ans + countRoutes(i, fuel - cost)) % MOD;
+            }
+        }
+    }
+
+    return dp[city][fuel] = ans;
+}
+
+int main() {
+    int start, fuel;
+
+    scanf("%d", &n);
+
+    for (int i = 0; i < n; i++) {
+        scanf("%d", &locations[i]);
+    }
+
+    scanf("%d %d %d", &start, &finish, &fuel);
+
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j <= fuel; j++) {
+            dp[i][j] = -1;
+        }
+    }
+
+    printf("%d\n", countRoutes(start, fuel));
+
+    return 0;
+}
